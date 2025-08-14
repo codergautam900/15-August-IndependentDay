@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>स्वतंत्रता दिवस ट्रिब्यूट</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+
+  <!-- 1. Theme Toggle Button -->
+<button id="theme-toggle" aria-label="Toggle Dark Mode">🌙 Dark Mode</button>
+
+  <!-- 🎉 Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 🇮🇳 Hero Header with Waving Flag -->
+  <header class="hero-header">
+    <div class="flag-container">
+      <img src="flag.jpeg" alt="Tiranga" class="waving-flag">
+    </div>
+    <h1>15 अगस्त की शुभकामनाएँ</h1>
+    <button class="anthem-btn" onclick="playAnthem()">🎵 राष्ट्रगान सुनें</button>
+    <audio id="anthem" src="national-anthem.mp3"></audio>
+  </header>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section container">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Fighters</button>
+      <button class="filter-btn" data-filter="fighter">History</button>
+    </div>
+    <div class="gallery">
+
+      <div class="gallery-item fighter">
+        <img src="subhaschandrabose.jpeg" alt="Subhash Chandra bose">
+        <div class="caption">Subhash Chandra bose</div>
+      </div>
+      <div class="gallery-item fighter">
+        <img src="mahatama gandhi.jpeg" alt="Mahatma Gandhi">
+        <div class="caption">Mahatma Gandhi</div>
+      </div>
+      
+      <div class="gallery-item fighter">
+        <img src="bagatsingh.jpeg" alt="Bhagat Singh">
+        <div class="caption">Bhagat Singh</div>
+      </div>
+       <div class="gallery-item fighter">
+        <img src="babasheb.jpeg" alt="Dr bheem rao ambedkar "> 
+        <div class="caption">Dr bheem rao ambedkar </div>    
+      </div> 
+     
+       <div class="gallery-item fighter">
+        <img src="Rani Lakshmi Bai.jpeg" alt=" "> 
+        <div class="caption">Rani laxmibai </div>    
+      </div> 
+     
+     
+    </div>
+  </section>
+  <section class="timeline container">
+  <h2>स्वतंत्रता संग्राम की समयरेखा – सेनानियों का इतिहास</h2>
+  <div class="timeline-items">
+
+    <div class="timeline-item">
+      <h3>1857: पहला स्वतंत्रता संग्राम</h3>
+      <p>रानी लक्ष्मीबाई ने झाँसी के किले की अगुवाई करते हुए अंग्रेजों के सामने अदम्य साहस दिखाया। मंगल पांडे ने बैरक में बंद सैनिकों को विद्रोह के लिए प्रेरित कर इस संग्राम की चिंगारी जलाई।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1885–1905: स्वदेशी आंदोलन और राजनीतिक जागरण</h3>
+      <p>बैल गंगाधर तिलक ने ‘स्वदेशी’ और ‘स्वराज्य’ के नारों से जनता में राष्ट्रीय चेतना जगाई। 1885 में कांग्रेस की स्थापना ने संगठित राजनीतिक संघर्ष की नींव रखी।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1915–1919: महात्मा गांधी का आगमन और जालियाँवाला बाग</h3>
+      <p>दक्षिण अफ्रीका से लौटे महात्मा गांधी ने अहिंसा व सत्याग्रह आधारित आंदोलन शुरू किया। अप्रैल 1919 में जलियाँवाला बाग नरसंहार ने देश भर में गैर-कानूनी हत्याओं के खिलाफ विरोध को उग्र कर दिया।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1920–1922: असहयोग आंदोलन</h3>
+      <p>गांधीजी के नेतृत्व में असहयोग आंदोलन ने अंग्रेजी कपड़े का बहिष्कार, स्कूल-कॉलेज का विरोध और सरकारी नौकरियों का त्याग किया। लाखों सम्मानित नागरिकों ने पहली बार प्रशासनिक अवज्ञा का अनुकरण किया।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1928–1931: क्रांतिकारी उभार</h3>
+      <p>चन्द्रशेखर आज़ाद, भagat सिंह, सुखदेव और राजगुरु ने ‘हिंसा के बिना स्वतंत्रता अधूरी’ सिद्धांत पर काम करते हुए ब्रिटिश एडवांस पोस्टों पर हमले किए। सजा काटते हुए भagat सिंह का बलिदान युवाओं के लिए अमर प्रेरणा बन गया।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1930: नमक सत्याग्रह (दांडी मार्च)</h3>
+      <p>गांधीजी ने 240 मील की पदयात्रा कर अंग्रेजी नमक कानून का उल्लंघन किया। पूरे देश में नमक की थोक प्रतिलिपि बनाई गयी और अग्निगर्भ आंदोलन छिड़ गया।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1940–1945: नेताजी सुभाष चन्द्र बोस और आज़ाद हिन्द फौज</h3>
+      <p>नेताजी ने हिंद–अमरिका लीग और बाद में आज़ाद हिन्द फौज (INA) की स्थापना कर सशस्त्र संघर्ष की नींव रखी। उन्होंने जापानी सेनाओं के साथ मिलकर भारत को आज़ाद करवाने का संकल्प लिया।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1942: भारत छोड़ो आंदोलन</h3>
+      <p>‘करो या मरो’ के नारे के तहत गांधीजी ने अस्थायी जेल यात्रा स्वीकार की। पटेल, नेहरू और हजारों अग्रणी नेताओं ने एक साथ जेलों का रुख किया, जिससे अंग्रेजी शासन चरम संकट में पड़ गया।</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>1947: स्वतंत्रता प्राप्ति</h3>
+      <p>15 अगस्त 1947 को भारत आज़ाद हुआ। लाल किले से नेहरू ने तिरंगा फहराया और गांधी, सुभाष, पटेल—सभी ने अमर बलिदान और संघर्ष को नमन किया। देश ने नए लोकतंत्र की नींव रखी।</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+  
+
+  <!-- ✨ JS Script -->
+  <script>
+    function playAnthem() {
+      const anthem = document.getElementById("anthem");
+      anthem.play();
+    }
+
+    // Optional: Confetti animation setup (if using canvas confetti lib)
+    // You can integrate confetti.js or custom canvas animation here
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

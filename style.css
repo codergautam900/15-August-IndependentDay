@@ -1,0 +1,465 @@
+/* ===================================================
+   Base Reset & Global Styles
+   =================================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #e6f2ff;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===================================================
+   Confetti Canvas
+   =================================================== */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ===================================================
+   Hero Header & Waving Flag
+   =================================================== */
+.hero-header {
+  position: relative;
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(
+    to right,
+    #ff9933 0%,
+    #ffffff 50%,
+    #138808 100%
+  );
+  color: #000;
+}
+
+.hero-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.flag-container {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 100px;
+}
+
+.waving-flag {
+  width: 100%;
+  transform-origin: center left;
+  animation: wave 2s infinite ease-in-out;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes wave {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(2deg); }
+  50%  { transform: rotate(-2deg); }
+  75%  { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ===================================================
+   Anthem Button
+   =================================================== */
+.anthem-btn {
+  display: inline-block;
+  margin-top: 15px;
+  background-color: #ff9933;
+  color: #fff;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.anthem-btn:hover {
+  background-color: #e67300;
+  transform: scale(1.05);
+}
+
+/* ===================================================
+   Gallery Section
+   =================================================== */
+.gallery-section {
+  padding: 50px 0;
+}
+
+.gallery-section h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #0b3d91;
+  margin-bottom: 30px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.gallery-item {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.caption {
+  padding: 12px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+}
+
+/* ===================================================
+   Timeline Section
+   =================================================== */
+.timeline {
+  padding: 50px 0;
+}
+
+.timeline h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #0b3d91;
+  margin-bottom: 30px;
+}
+
+.timeline-items {
+  position: relative;
+  margin: 0 auto;
+  max-width: 800px;
+  padding-left: 20px;
+}
+
+.timeline-items::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #ff9933;
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  background: #ff9933;
+  border-radius: 50%;
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-item h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.timeline-item p {
+  color: #555;
+  line-height: 1.4;
+}
+
+/* ===================================================
+   Responsive Breakpoints
+   =================================================== */
+@media (max-width: 768px) {
+  .hero-header h1 {
+    font-size: 2rem;
+  }
+  .flag-container {
+    width: 80px;
+  }
+  .gallery {
+    gap: 16px;
+  }
+  .gallery-item {
+    padding: 8px;
+  }
+  .timeline-items {
+    padding-left: 10px;
+  }
+  .timeline-items::before {
+    left: 10px;
+  }
+  .timeline-item {
+    padding-left: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-header {
+    padding: 40px 10px 20px;
+  }
+  .anthem-btn {
+    width: 100%;
+    padding: 14px;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .flag-container {
+    top: 10px;
+    left: 10px;
+    width: 60px;
+  }
+  .hero-header h1 {
+    font-size: 1.6rem;
+  }
+}
+
+
+/* Hero Header Container */
+.hero-header {
+  background: linear-gradient(135deg, #e63946 0%, #f1faee 100%);
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* Base style for all filter buttons */
+.filter-btn {
+  display: inline-block;
+  position: relative;
+  margin: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background-color: transparent;
+  color: #d0021b;
+  border: 2px solid #d0021b;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Sliding underline */
+.filter-btn::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #d0021b;
+  transition: left 0.3s ease, width 0.3s ease;
+}
+
+.filter-btn:hover::after,
+.filter-btn.active::after {
+  left: 10%;
+  width: 80%;
+}
+
+/* Hover state */
+.filter-btn:hover {
+  background-color: #d0021b;
+  color: #ffffff;
+}
+
+/* Active state */
+.filter-btn.active {
+  background-color: #d0021b;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Optional count badge inside a button */
+.filter-btn .badge {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  background-color: #d0021b;
+  color: #fff;
+  font-size: 0.75rem;
+  border-radius: 12px;
+  vertical-align: middle;
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  .filter-btn {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    margin: 0.3rem;
+  }
+}
+
+/* 2. Define Theme Variables */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --filter-btn-bg: transparent;
+  --filter-btn-border: #d0021b;
+  --filter-btn-text: #d0021b;
+  --filter-btn-hover-bg: #d0021b;
+  --filter-btn-hover-text: #ffffff;
+}
+
+.dark-mode {
+  --bg-color: #121212;
+  --text-color: #ebebeb;
+  --filter-btn-border: #ff6b6b;
+  --filter-btn-text: #ff6b6b;
+  --filter-btn-hover-bg: #ff6b6b;
+  --filter-btn-hover-text: #121212;
+}
+
+/* 3. Global Styles */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 4. Filter Buttons Adapt to Theme */
+.filter-btn {
+  background-color: var(--filter-btn-bg);
+  color: var(--filter-btn-text);
+  border: 2px solid var(--filter-btn-border);
+}
+
+.filter-btn:hover {
+  background-color: var(--filter-btn-hover-bg);
+  color: var(--filter-btn-hover-text);
+}
+
+.filter-btn.active {
+  background-color: var(--filter-btn-hover-bg);
+  color: var(--filter-btn-hover-text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Root theme variables (extend what you already have) */
+:root {
+  --bg-light: #ffffff;
+  --bg-dark: #121212;
+  --text-light: #000000;
+  --text-dark: #ebebeb;
+  --sidebar-light: #f5f5f5;
+  --sidebar-dark: #1e1e1e;
+}
+
+/* Apply to body & sidebar */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.dark-mode body {
+  --bg-color: var(--bg-dark);
+  --text-color: var(--text-dark);
+}
+
+.sidebar {
+  background: var(--sidebar-light);
+  transition: background 0.3s ease;
+}
+
+.dark-mode .sidebar {
+  background: var(--sidebar-dark);
+}
+
+/* All SVG or icon fonts */
+.sidebar .icon {
+  fill: var(--text-color);
+  transition: fill 0.3s ease;
+}
+
+/* Dark mode toggle button */
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+}
+
+.dark-mode #theme-toggle:hover {
+  background: var(--text-color);
+  color: var(--bg-dark);
+}
+
+/* Subtle brightness boost + contrast in dark mode */
+.dark-mode img {
+  filter: brightness(1.2) contrast(1.1);
+}
+
+/* If you want a mild tint overlay */
+.illustration {
+  position: relative;
+}
+
+.illustration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dark-mode .illustration::after {
+  opacity: 1;
+}
+
+*, *::before, *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, filter 0.3s ease;
+}
